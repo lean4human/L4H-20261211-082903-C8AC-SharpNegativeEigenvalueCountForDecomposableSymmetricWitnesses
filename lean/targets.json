@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-082903-C8AC-SharpNegativeEigenvalueCountForDecomposableSymmetricWitnesses",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $d\\ge 1$, does there exist a positive semidefinite operator $X$ on $\\mathbb{C}^d\\otimes\\mathbb{C}^d$ satisfying $P_\\vee X P_\\vee=X$ such that $P_\\vee X^\\Gamma P_\\vee$ has exactly $d(d-1)/2$ strictly negative eigenvalues, counted with multiplicity? Here $P_\\vee$ is the orthogonal projection onto the symmetric subspace and $\\Gamma$ is partial transposition on the second tensor factor.",
+          "title": "Sharp negative eigenvalue count for decomposable symmetric entanglement witnesses",
+          "value": "The question asks whether the sharp upper bound on the number of negative eigenvalues of symmetric entanglement witnesses is attained in every local dimension by a decomposable symmetric witness built from a positive semidefinite input supported on the symmetric subspace."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$，是否都存在 $\\mathbb{C}^d\\otimes\\mathbb{C}^d$ 上的半正定算子 $X$，满足 $P_\\vee X P_\\vee=X$，并使 $P_\\vee X^\\Gamma P_\\vee$ 恰有 $d(d-1)/2$ 个严格负特征值（按重数计）？这里 $P_\\vee$ 是到对称子空间的正交投影，$\\Gamma$ 表示对第二个张量因子作部分转置。",
+          "title": "可分解对称纠缠见证的严格负特征值个数能否达到上界",
+          "value": "本题询问在每个局部维度中，能否用支撑在对称子空间上的半正定算子构造可分解对称纠缠见证，使其严格负特征值个数达到对称纠缠见证的上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gabriel Champagne",
+          "Nathaniel Johnston",
+          "Mitchell MacDonald",
+          "Logan Pipes"
+        ],
+        "locator": "Section Six, item f, printed page twenty of the first arXiv version. It refers to Theorem Six in Section Five, subsection One, on printed pages eighteen and nineteen.",
+        "path": "README.md",
+        "prior_credit": "Champagne, Johnston, MacDonald and Pipes asked this question and proved the attainment result without the support condition on the positive semidefinite input in Theorem Six.",
+        "revision": "4bd81336401cec719bf95252d22c37855698dc1d",
+        "sha256": "2a1322019c6ac5180c96eb7fa29cbda33c836c1800037c0926f1c3588755054f"
+      },
+      "state": "preparing",
+      "target_digest": "3298b0ccae467d88bb7bb6760b0061512332e9f033896602e18ecfc059ed7266"
+    }
+  }
 }
