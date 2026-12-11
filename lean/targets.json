@@ -24,6 +24,30 @@
           "value": "本题询问在每个局部维度中，能否用支撑在对称子空间上的半正定算子构造可分解对称纠缠见证，使其严格负特征值个数达到对称纠缠见证的上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one is included and requires zero negative eigenvalues. The zero input is admissible there. Repeated negative eigenvalues count with their multiplicities and orthogonal-complement zeros do not enter the count.",
+        "correspondence": {
+          "conclusion": "The compressed partial transpose is required to attain exactly the triangular number given by half the product of the dimension and its predecessor, counting strictly negative eigenvalues with multiplicity.",
+          "correspondence": "Product basis coordinates give the input and output matrices. A characteristic polynomial factored over a real list records multiplicities, and a finite-set cardinality counts entries strictly below zero.",
+          "definitions": "Sections Two and Three give the standard product basis, the second-factor partial transpose, the orthogonal projection formed by averaging with swap, and decomposability for supported positive semidefinite inputs.",
+          "hypotheses": "The input is a complex positive semidefinite operator supported on the symmetric subspace. The question ranges over every positive integer local dimension and allows singular inputs. It imposes no trace normalization.",
+          "reviewer": "site-review-Wl8NoUlBJrdLPkNxMcbgJK7vbWFddLaQasoy0AYtC1I",
+          "scope": "The target is the affirmative attainment proposition in the first sentence of item f. The second sentence proposes strengthening Lemma Three as a proof route. Item c addresses the separate two-qubit spectral characterization.",
+          "source_statement": "The first sentence of Section Six item f on printed page twenty of the first arXiv version explicitly strengthens Theorem Six by requiring the positive semidefinite input to be supported on the symmetric subspace."
+        },
+        "dependencies": "The mathematical source definitions are Sections Two and Three, and the count and quantifier come from Theorem Six as strengthened by item f. The target imports Mathlib for matrix operations, finite indices, conjugation, polynomials and finite sets.",
+        "domains": "The dimension is a positive natural number. Operators act on the tensor square of the complex coordinate space, with both indices ranging over its product basis. The spectral list is real by Hermiticity.",
+        "evidence": {
+          "audit_sha256": "8e938b84cc68aef490f437723df89231258da7f0442917921f6f73e3a73ed986",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4afb6d9d82f9e35a8455a50c406146ce7eac71cb10a09121591dd3fa16730576"
+        },
+        "nonvacuity": "Each positive dimension has a nonempty underlying product basis and admits supported positive semidefinite inputs. In dimension two and higher the spectral attainment requirement asks for a positive number of negative eigenvalues.",
+        "preparer": "site-publication-4bd81336401cec719bf95252d22c37855698dc1d",
+        "reviewer": "site-review-Wl8NoUlBJrdLPkNxMcbgJK7vbWFddLaQasoy0AYtC1I",
+        "source_sha256": "2a1322019c6ac5180c96eb7fa29cbda33c836c1800037c0926f1c3588755054f",
+        "target_digest": "3298b0ccae467d88bb7bb6760b0061512332e9f033896602e18ecfc059ed7266"
+      },
       "source": {
         "authors": [
           "Gabriel Champagne",
@@ -37,7 +61,7 @@
         "revision": "4bd81336401cec719bf95252d22c37855698dc1d",
         "sha256": "2a1322019c6ac5180c96eb7fa29cbda33c836c1800037c0926f1c3588755054f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3298b0ccae467d88bb7bb6760b0061512332e9f033896602e18ecfc059ed7266"
     }
   }

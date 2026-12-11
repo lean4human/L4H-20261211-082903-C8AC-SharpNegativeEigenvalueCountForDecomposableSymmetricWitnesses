@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one belongs to the domain and asks for zero negative eigenvalues. Dimension zero is outside the question.",
+      "clause": "dimension",
+      "conclusion": "The target asks for simultaneous fulfillment of all the stated witness conditions in each admissible dimension.",
+      "definitions": "The pair of finite index types enumerates the standard product basis of the complex tensor space in that dimension.",
+      "dependencies": "Natural order and finite product indices represent the dimension using standard Mathlib types.",
+      "hypotheses": "Being at least one is the only hypothesis on the dimension, exactly as in the first sentence of Theorem Six.",
+      "nonvacuity": "The domain includes dimension one and every larger natural number. A positive dimension gives a nonempty product basis.",
+      "quantifiers": "The universal binder covers each natural number at least one, and the witness is chosen after the dimension is fixed.",
+      "scope_and_credit": "The four authors supply the dimension quantifier in Theorem Six and explicitly ask in Section Six item f whether the theorem can be strengthened.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singular input and the zero input are permitted by the positive semidefinite convention in the paper and the frozen assumptions.",
+      "clause": "positive-semidefinite-input",
+      "conclusion": "The same positive semidefinite witness is used in both the support equation and the projected partial transpose.",
+      "definitions": "Self-adjointness and a nonnegative real quadratic form are the usual positive semidefinite condition for a complex matrix.",
+      "dependencies": "Mathlib matrix-vector multiplication and complex conjugation express the coordinate evaluation of the quadratic form.",
+      "hypotheses": "The input may have any rank. The real part represents the real value of the quadratic form of a Hermitian matrix.",
+      "nonvacuity": "There are admissible inputs before the spectral constraint, for example the zero operator in every dimension.",
+      "quantifiers": "For each admissible dimension the target chooses a complex square matrix and tests its quadratic form on every complex vector.",
+      "scope_and_credit": "Theorem Six asks for a positive semidefinite matrix. The trace-one convention in Section Two applies to quantum states such as those in Lemma Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A diagonal basis vector is fixed by swap and receives one copy after averaging. Off-diagonal pairs are averaged.",
+      "clause": "symmetric-projection",
+      "conclusion": "The average of the identity and the involution is the orthogonal projection on the subspace fixed by the swap.",
+      "definitions": "A column is the average of its own standard basis vector and the vector obtained by swapping the two factors.",
+      "dependencies": "Pair swap, matrix entries over the complex numbers and division by two express the projection of Section Two.",
+      "hypotheses": "Both factors use the same standard basis and dimension, so exchanging the two components is a self-adjoint involution.",
+      "nonvacuity": "In every positive dimension a diagonal product vector lies in the image of the projection, as in the source formula.",
+      "quantifiers": "The coordinate formula fixes one projection for each dimension and specifies every row and column of that matrix.",
+      "scope_and_credit": "Section Two subsection Two of the four-author paper specifies this orthogonal projection on every product basis vector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the two second components coincide, the corresponding entry is unchanged. The operation is the identity in dimension one.",
+      "clause": "second-factor-transpose",
+      "conclusion": "The resulting coordinate operation acts by the identity on the first tensor factor and by transpose on the second.",
+      "definitions": "The entry expression keeps each first component in its row or column and exchanges the second row and column components.",
+      "dependencies": "Pair-coordinate indexing realizes the action on tensor matrix units and uses the ordinary transpose without conjugation.",
+      "hypotheses": "Both second components range over the same finite index set. The field for matrix entries is the complex numbers.",
+      "nonvacuity": "The entry definition applies to every positive semidefinite input, including singular inputs and the zero operator.",
+      "quantifiers": "The transpose operation is defined for every matrix of the relevant size and every pair of row and column indices.",
+      "scope_and_credit": "Section Two subsection One defines exactly this partial transpose by transposing the second factor in a tensor expansion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one this projection is the identity. In larger dimensions the equality forces the input to vanish on the orthogonal complement.",
+      "clause": "symmetric-support",
+      "conclusion": "The two-sided equality identifies the input with its restriction to the symmetric subspace extended by zero.",
+      "definitions": "Multiplying by the same orthogonal projection on the left and right expresses the whole-space representation of an operator supported in the symmetric subspace.",
+      "dependencies": "The identification uses an orthogonal projection and ordinary matrix multiplication in product coordinates.",
+      "hypotheses": "The support condition is imposed on the Hermitian positive semidefinite input itself. Its projection is the fixed operator from the preceding definition.",
+      "nonvacuity": "The support requirement admits positive semidefinite operators, including the projection itself and the zero operator.",
+      "quantifiers": "The input chosen for each dimension must satisfy the support equation before its spectral condition is assessed.",
+      "scope_and_credit": "This equality is the additional requirement stated in the first sentence of Section Six item f and in the decomposability definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The output vanishes on the orthogonal complement of the symmetric subspace, so the extension contributes only zero eigenvalues.",
+      "clause": "projected-output",
+      "conclusion": "The spectral restrictions apply to this compressed matrix, which is decomposable with zero as the additional positive semidefinite summand.",
+      "definitions": "The matrix named W is the full-space representation of the partial transpose compressed to the symmetric subspace.",
+      "dependencies": "The correspondence uses the matrix product and the projection identity, together with the definition of partial transpose.",
+      "hypotheses": "The preceding definitions use the same projection on both sides. The input is Hermitian, and partial transpose preserves Hermiticity.",
+      "nonvacuity": "Compression is defined for every input and retains the action on the symmetric subspace whose eigenvalues are being counted.",
+      "quantifiers": "For each choice of input the output is determined by its second-factor partial transpose and the two projections.",
+      "scope_and_credit": "Theorem Six and Section Six item f both count the spectrum after projection. The appendix proves the original uncompressed statement of Lemma Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated roots contribute repeated factors, and the zero roots from the orthogonal complement contribute to the full-space list.",
+      "clause": "spectrum-with-multiplicity",
+      "conclusion": "Every eigenvalue appears in the list with its multiplicity. The ordering of the list has no effect on the characteristic polynomial.",
+      "definitions": "The characteristic polynomial factorization identifies the roots over the complex numbers with the entries of the real list, including their algebraic multiplicities.",
+      "dependencies": "The equivalence uses the characteristic polynomial of a complex matrix and the finite-dimensional Hermitian spectral theorem.",
+      "hypotheses": "The output is Hermitian because partial transposition preserves Hermiticity and the two compressing projections are equal and self-adjoint.",
+      "nonvacuity": "Finite Hermitian complex matrices have real eigenvalues, so the real-list encoding does not exclude any admissible compressed output.",
+      "quantifiers": "The existential real list has one slot per product basis index and describes the full output spectrum, including repeated values.",
+      "scope_and_credit": "Theorem Six and the frozen manuscript count eigenvalues rather than distinct spectral values. The Lean polynomial is a coordinate encoding of that count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues are excluded by strict inequality. In dimension one the required count is zero and the zero input attains it.",
+      "clause": "strict-exact-count",
+      "conclusion": "The set cardinality equals the product of the dimension and its predecessor divided by two. This is an exact equality.",
+      "definitions": "The cardinality counts negative entries of the real spectral list. Equal negative eigenvalues at different indices count separately.",
+      "dependencies": "The count uses finite-set cardinality and natural arithmetic. Consecutive integers have even product, so division by two gives the source integer.",
+      "hypotheses": "The preceding characteristic polynomial condition fixes the list with multiplicity. The dimension is a positive natural number.",
+      "nonvacuity": "For dimensions at least two the required count is positive, so the existence claim carries a substantive spectral constraint.",
+      "quantifiers": "Membership is tested for every index, and the finite set contains exactly those indices with a real eigenvalue below zero.",
+      "scope_and_credit": "The count comes from Theorem Six. The original authors ask in Section Six item f whether it remains attainable with the added support condition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4afb6d9d82f9e35a8455a50c406146ce7eac71cb10a09121591dd3fa16730576",
+  "repository": "lean4human/L4H-20261211-082903-C8AC-SharpNegativeEigenvalueCountForDecomposableSymmetricWitnesses",
+  "reviewer_operation": "site-review-Wl8NoUlBJrdLPkNxMcbgJK7vbWFddLaQasoy0AYtC1I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of item f adds the symmetric support equation to Theorem Six. The eight clauses cover its inherited positive dimension and positive semidefiniteness, both coordinate operators, input support, output compression, characteristic polynomial multiplicities and the exact strictly negative count. The second sentence suggests a method by strengthening Lemma Three. The manuscript and registration credit the four original proposers and use the first arXiv version as the question source.",
+  "source_digest": "2a1322019c6ac5180c96eb7fa29cbda33c836c1800037c0926f1c3588755054f",
+  "target_id": "proposition"
+}

@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $d\\ge 1$",
+      "id": "dimension",
+      "lean_fragment": "  ∀ d : ℕ, 1 ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a positive semidefinite operator $X$ on $\\mathbb{C}^d\\otimes\\mathbb{C}^d$",
+      "id": "positive-semidefinite-input",
+      "lean_fragment": "    ∃ (X : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ)\n        (eigenvalues : (Fin d × Fin d) → ℝ)\n        (negativeIndices : Finset (Fin d × Fin d)),\n      let W := P * partialTranspose X * P\n      X.IsHermitian ∧\n        (∀ v : (Fin d × Fin d) → ℂ,\n          0 ≤ Complex.re (Finset.sum (Finset.univ : Finset (Fin d × Fin d))\n            (fun i => star (v i) * Matrix.mulVec X v i))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_\\vee(e_i\\otimes e_j)=\\frac{e_i\\otimes e_j+e_j\\otimes e_i}{2}",
+      "id": "symmetric-projection",
+      "lean_fragment": "    let P : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n      Matrix.of fun i j =>\n        ((if i = j then (1 : ℂ) else 0) +\n          (if i = j.swap then (1 : ℂ) else 0)) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(X^\\Gamma)_{(i,j),(k,\\ell)}=X_{(i,\\ell),(k,j)}",
+      "id": "second-factor-transpose",
+      "lean_fragment": "    let partialTranspose :=\n      fun (A : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) =>\n        Matrix.of fun (i j : Fin d × Fin d) => A (i.1, j.2) (j.1, i.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfying $P_\\vee X P_\\vee=X$",
+      "id": "symmetric-support",
+      "lean_fragment": "        P * X * P = X ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $P_\\vee X^\\Gamma P_\\vee$ has exactly",
+      "id": "projected-output",
+      "lean_fragment": "      let W := P * partialTranspose X * P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "strictly negative eigenvalues, counted with multiplicity",
+      "id": "spectrum-with-multiplicity",
+      "lean_fragment": "        W.IsHermitian ∧\n        W.charpoly =\n          Finset.prod (Finset.univ : Finset (Fin d × Fin d))\n            (fun i => Polynomial.X - Polynomial.C (eigenvalues i : ℂ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has exactly $d(d-1)/2$ strictly negative eigenvalues, counted with multiplicity",
+      "id": "strict-exact-count",
+      "lean_fragment": "        (∀ i, i ∈ negativeIndices ↔ eigenvalues i < 0) ∧\n        negativeIndices.card = d * (d - 1) / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4bd81336401cec719bf95252d22c37855698dc1d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target represents the orthogonal projection and partial transpose in the standard product basis and uses the characteristic polynomial to count strictly negative roots with multiplicity.",
+      "credit": "Gabriel Champagne, Nathaniel Johnston, Mitchell MacDonald and Logan Pipes posed the support-constrained question. Their Theorem Six proves attainment for a positive semidefinite input without the support requirement.",
+      "motivation": "The question asks whether the sharp bound on strictly negative eigenvalues remains attainable in every positive dimension when the positive semidefinite input is supported on the symmetric subspace.",
+      "statement": "For every integer $d\\ge 1$, does there exist a positive semidefinite operator $X$ on $\\mathbb{C}^d\\otimes\\mathbb{C}^d$ satisfying $P_\\vee X P_\\vee=X$ such that $P_\\vee X^\\Gamma P_\\vee$ has exactly $d(d-1)/2$ strictly negative eigenvalues, counted with multiplicity? Here $P_\\vee$ is the orthogonal projection onto the symmetric subspace and $\\Gamma$ is partial transposition on the second tensor factor.",
+      "title": "Sharp negative eigenvalue count for decomposable symmetric entanglement witnesses"
+    },
+    "zh": {
+      "contribution": "Lean 目标在标准张量积基下表示对称正交投影和第二个张量因子的部分转置，并通过特征多项式对严格负特征值按重数计数。",
+      "credit": "Gabriel Champagne、Nathaniel Johnston、Mitchell MacDonald 和 Logan Pipes 提出了带对称支撑条件的问题。他们在定理六中证明了无该支撑限制时可以达到上界。",
+      "motivation": "本题询问，当半正定输入算子必须支撑在对称子空间上时，每个正整数局部维度能否仍达到严格负特征值个数的锐界。",
+      "statement": "对每个正整数 $d$，是否都存在 $\\mathbb{C}^d\\otimes\\mathbb{C}^d$ 上的半正定算子 $X$，满足 $P_\\vee X P_\\vee=X$，并使 $P_\\vee X^\\Gamma P_\\vee$ 恰有 $d(d-1)/2$ 个严格负特征值（按重数计）？这里 $P_\\vee$ 是到对称子空间的正交投影，$\\Gamma$ 表示对第二个张量因子作部分转置。",
+      "title": "可分解对称纠缠见证的严格负特征值个数能否达到上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-082903-C8AC-SharpNegativeEigenvalueCountForDecomposableSymmetricWitnesses",
+  "review_scope": {
+    "boundary_cases": "Dimension one is included and requires zero negative eigenvalues. The zero input is admissible there. Repeated negative eigenvalues count with their multiplicities and orthogonal-complement zeros do not enter the count.",
+    "correspondence": {
+      "conclusion": "The compressed partial transpose is required to attain exactly the triangular number given by half the product of the dimension and its predecessor, counting strictly negative eigenvalues with multiplicity.",
+      "correspondence": "Product basis coordinates give the input and output matrices. A characteristic polynomial factored over a real list records multiplicities, and a finite-set cardinality counts entries strictly below zero.",
+      "definitions": "Sections Two and Three give the standard product basis, the second-factor partial transpose, the orthogonal projection formed by averaging with swap, and decomposability for supported positive semidefinite inputs.",
+      "hypotheses": "The input is a complex positive semidefinite operator supported on the symmetric subspace. The question ranges over every positive integer local dimension and allows singular inputs. It imposes no trace normalization.",
+      "reviewer": "site-review-Wl8NoUlBJrdLPkNxMcbgJK7vbWFddLaQasoy0AYtC1I",
+      "scope": "The target is the affirmative attainment proposition in the first sentence of item f. The second sentence proposes strengthening Lemma Three as a proof route. Item c addresses the separate two-qubit spectral characterization.",
+      "source_statement": "The first sentence of Section Six item f on printed page twenty of the first arXiv version explicitly strengthens Theorem Six by requiring the positive semidefinite input to be supported on the symmetric subspace."
+    },
+    "dependencies": "The mathematical source definitions are Sections Two and Three, and the count and quantifier come from Theorem Six as strengthened by item f. The target imports Mathlib for matrix operations, finite indices, conjugation, polynomials and finite sets.",
+    "domains": "The dimension is a positive natural number. Operators act on the tensor square of the complex coordinate space, with both indices ranging over its product basis. The spectral list is real by Hermiticity.",
+    "nonvacuity": "Each positive dimension has a nonempty underlying product basis and admits supported positive semidefinite inputs. In dimension two and higher the spectral attainment requirement asks for a positive number of negative eigenvalues.",
+    "preparer": "site-publication-4bd81336401cec719bf95252d22c37855698dc1d",
+    "reviewer": "site-review-Wl8NoUlBJrdLPkNxMcbgJK7vbWFddLaQasoy0AYtC1I",
+    "source_sha256": "2a1322019c6ac5180c96eb7fa29cbda33c836c1800037c0926f1c3588755054f",
+    "target_digest": "3298b0ccae467d88bb7bb6760b0061512332e9f033896602e18ecfc059ed7266"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gabriel Champagne",
+      "Nathaniel Johnston",
+      "Mitchell MacDonald",
+      "Logan Pipes"
+    ],
+    "locator": "Section Six, item f, printed page twenty of the first arXiv version. It refers to Theorem Six in Section Five, subsection One, on printed pages eighteen and nineteen.",
+    "path": "README.md",
+    "prior_credit": "Champagne, Johnston, MacDonald and Pipes asked this question and proved the attainment result without the support condition on the positive semidefinite input in Theorem Six.",
+    "revision": "4bd81336401cec719bf95252d22c37855698dc1d",
+    "sha256": "2a1322019c6ac5180c96eb7fa29cbda33c836c1800037c0926f1c3588755054f"
+  },
+  "source_digest": "2a1322019c6ac5180c96eb7fa29cbda33c836c1800037c0926f1c3588755054f",
+  "sources": {
+    "README.md": {
+      "sha256": "2a1322019c6ac5180c96eb7fa29cbda33c836c1800037c0926f1c3588755054f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 1 ≤ d →\n    let P : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n      Matrix.of fun i j =>\n        ((if i = j then (1 : ℂ) else 0) +\n          (if i = j.swap then (1 : ℂ) else 0)) / 2\n    let partialTranspose :=\n      fun (A : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) =>\n        Matrix.of fun (i j : Fin d × Fin d) => A (i.1, j.2) (j.1, i.2)\n    ∃ (X : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ)\n        (eigenvalues : (Fin d × Fin d) → ℝ)\n        (negativeIndices : Finset (Fin d × Fin d)),\n      let W := P * partialTranspose X * P\n      X.IsHermitian ∧\n        (∀ v : (Fin d × Fin d) → ℂ,\n          0 ≤ Complex.re (Finset.sum (Finset.univ : Finset (Fin d × Fin d))\n            (fun i => star (v i) * Matrix.mulVec X v i))) ∧\n        P * X * P = X ∧\n        W.IsHermitian ∧\n        W.charpoly =\n          Finset.prod (Finset.univ : Finset (Fin d × Fin d))\n            (fun i => Polynomial.X - Polynomial.C (eigenvalues i : ℂ)) ∧\n        (∀ i, i ∈ negativeIndices ↔ eigenvalues i < 0) ∧\n        negativeIndices.card = d * (d - 1) / 2\n",
+    "state": "preparing",
+    "target_digest": "3298b0ccae467d88bb7bb6760b0061512332e9f033896602e18ecfc059ed7266"
+  },
+  "target_id": "proposition"
+}
